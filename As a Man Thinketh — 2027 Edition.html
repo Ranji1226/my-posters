@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>As a Man Thinketh — 2027 Edition</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Instrument Serif (Display), Plus Jakarta Sans (Body), JetBrains Mono (Swiss Micro-labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==================== THEME DESIGN TOKENS ==================== */
+    :root {
+      /* Warm Paper (Default) */
+      --viewport-bg: #E8E3D9;
+      --poster-bg: #F8F5EE;
+      --card-tint: rgba(255, 255, 255, 0.42);
+      --ink-primary: #18221D;
+      --ink-secondary: #4D5B53;
+      --accent-sage: #3D6B52;
+      --accent-terra: #C85A32;
+      --rule-color: rgba(24, 34, 29, 0.22);
+      --rule-strong: #18221D;
+      --callout-bg: rgba(61, 107, 82, 0.08);
+      --callout-border: rgba(61, 107, 82, 0.30);
+      --prompt-bg: rgba(200, 90, 50, 0.08);
+      --prompt-border: rgba(200, 90, 50, 0.34);
+      --band-bg: #14281D;
+      --band-ink: #F8F5EE;
+      --band-gold: #E5B869;
+      --poster-shadow: 0 28px 65px -20px rgba(24, 34, 29, 0.24), 0 4px 14px rgba(24, 34, 29, 0.08);
+      --wash-sage: rgba(61, 107, 82, 0.08);
+      --wash-terra: rgba(200, 90, 50, 0.07);
+      --util-bg: rgba(248, 245, 238, 0.88);
+    }
+
+    html.midnight {
+      /* Midnight Botanical */
+      --viewport-bg: #080E0B;
+      --poster-bg: #0E1713;
+      --card-tint: rgba(21, 34, 28, 0.72);
+      --ink-primary: #F3EFE6;
+      --ink-secondary: #A9B8B0;
+      --accent-sage: #7AB896;
+      --accent-terra: #E5946B;
+      --rule-color: rgba(243, 239, 230, 0.16);
+      --rule-strong: rgba(243, 239, 230, 0.42);
+      --callout-bg: rgba(122, 184, 150, 0.10);
+      --callout-border: rgba(122, 184, 150, 0.28);
+      --prompt-bg: rgba(229, 148, 107, 0.10);
+      --prompt-border: rgba(229, 148, 107, 0.32);
+      --band-bg: #14281D;
+      --band-ink: #F8F5EE;
+      --band-gold: #E5B869;
+      --poster-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(243, 239, 230, 0.08);
+      --wash-sage: rgba(122, 184, 150, 0.09);
+      --wash-terra: rgba(229, 148, 107, 0.06);
+      --util-bg: rgba(21, 34, 28, 0.90);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--viewport-bg);
+      color: var(--ink-primary);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==================== FRAMED POSTER CONTAINER ==================== */
+    .poster-sheet {
+      position: relative;
+      max-width: 980px;
+      margin: 0 auto;
+      background-color: var(--poster-bg);
+      box-shadow: var(--poster-shadow);
+      border: 1px solid var(--rule-strong);
+      padding: 10px; /* Outer margin for double-rule editorial frame */
+      overflow: hidden;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    /* Subtle organic radial washes + SVG paper grain */
+    .poster-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 8% 12%, var(--wash-sage) 0%, transparent 44%),
+        radial-gradient(circle at 92% 76%, var(--wash-terra) 0%, transparent 46%),
+        radial-gradient(circle at 50% 42%, var(--wash-sage) 0%, transparent 55%);
+    }
+
+    .poster-sheet::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .poster-inner {
+      position: relative;
+      z-index: 2;
+      border: 1px solid var(--rule-color);
+    }
+
+    /* ==================== EDITORIAL 2x3 LESSON GRID ==================== */
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lesson-cell {
+      padding: 1.35rem 1.55rem;
+      background-color: var(--card-tint);
+      border-bottom: 1px solid var(--rule-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .lesson-cell:nth-child(odd) {
+      border-right: 1px solid var(--rule-color);
+    }
+
+    /* Remove bottom border on the last row (cards 5 and 6) */
+    .lesson-cell:nth-child(5),
+    .lesson-cell:nth-child(6) {
+      border-bottom: none;
+    }
+
+    /* Responsive stacking below 720px */
+    @media (max-width: 720px) {
+      .lessons-grid {
+        grid-template-columns: 1fr;
+      }
+      .lesson-cell:nth-child(odd) {
+        border-right: none;
+      }
+      .lesson-cell:nth-child(5) {
+        border-bottom: 1px solid var(--rule-color);
+      }
+      .lesson-cell {
+        padding: 1.25rem 1.15rem;
+      }
+    }
+
+    /* Utility classes bound to CSS variables */
+    .ink-primary { color: var(--ink-primary); }
+    .ink-secondary { color: var(--ink-secondary); }
+    .accent-sage { color: var(--accent-sage); }
+    .accent-terra { color: var(--accent-terra); }
+    .rule-b { border-bottom: 1px solid var(--rule-color); }
+    .rule-t { border-top: 1px solid var(--rule-color); }
+
+    .callout-box {
+      background-color: var(--callout-bg);
+      border: 1px solid var(--callout-border);
+      border-left: 3px solid var(--accent-sage);
+    }
+
+    .prompt-box {
+      background-color: var(--prompt-bg);
+      border: 1px solid var(--prompt-border);
+      border-left: 3px solid var(--accent-terra);
+    }
+
+    .formula-band {
+      background-color: var(--band-bg);
+      color: var(--band-ink);
+    }
+
+    .formula-gold {
+      color: var(--band-gold);
+    }
+
+    /* Floating Utility Bar */
+    .utility-bar {
+      background-color: var(--util-bg);
+      border: 1px solid var(--rule-color);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* ==================== SINGLE-PAGE A4 PRINT / PDF STYLING ==================== */
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+
+    @media print {
+      html, body {
+        background: #F8F5EE !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html.midnight, html.midnight body {
+        background: #0E1713 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .poster-wrapper {
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .poster-sheet {
+        max-width: 100% !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        padding: 6px !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .poster-sheet::after {
+        display: none !important; /* Keeps vector text razor-sharp in PDF */
+      }
+
+      .masthead-pad {
+        padding: 0.75rem 1.2rem 0.65rem !important;
+      }
+
+      .masthead-title {
+        font-size: 3.15rem !important;
+        line-height: 0.96 !important;
+      }
+
+      .masthead-sub {
+        font-size: 0.8rem !important;
+        margin-top: 0.3rem !important;
+      }
+
+      .quote-strip {
+        padding: 0.45rem 1rem !important;
+        font-size: 1.05rem !important;
+      }
+
+      .lessons-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+
+      .lesson-cell {
+        padding: 0.78rem 1rem !important;
+        gap: 0.45rem !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .lesson-cell:nth-child(odd) {
+        border-right: 1px solid var(--rule-color) !important;
+      }
+
+      .lesson-cell:nth-child(5),
+      .lesson-cell:nth-child(6) {
+        border-bottom: none !important;
+      }
+
+      .lesson-num {
+        font-size: 1.55rem !important;
+      }
+
+      .lesson-title {
+        font-size: 0.95rem !important;
+      }
+
+      .lesson-body {
+        font-size: 0.74rem !important;
+        line-height: 1.42 !important;
+      }
+
+      .formula-band {
+        padding: 0.75rem 1rem !important;
+      }
+
+      .poster-footer {
+        padding: 0.5rem 1rem !important;
+      }
+    }
+  </style>
+</head>
+<body class="py-5 px-3 sm:py-8 sm:px-6">
+
+  <!-- ==================== FLOATING UTILITY BAR (HIDDEN IN PRINT) ==================== -->
+  <div class="no-print max-w-[980px] mx-auto mb-4 flex flex-wrap items-center justify-between gap-2.5">
+    <div class="utility-bar rounded-full px-4 py-1.5 flex items-center gap-2 text-xs font-mono uppercase tracking-wider ink-secondary">
+      <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-sage);"></span>
+      <span>Full-Page Editorial Poster</span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <!-- Theme Toggle Button -->
+      <button
+        id="theme-toggle"
+        type="button"
+        class="utility-bar rounded-full px-3.5 py-1.5 text-xs font-mono font-medium ink-primary hover:opacity-85 transition-opacity flex items-center gap-2 cursor-pointer"
+        aria-label="Switch between Warm Paper and Midnight Botanical theme"
+      >
+        <span id="theme-dot" class="w-2.5 h-2.5 rounded-full border border-current" style="background-color: #18221D;"></span>
+        <span id="theme-label">Midnight Botanical</span>
+      </button>
+
+      <!-- Print / Save as PDF Button -->
+      <button
+        type="button"
+        onclick="window.print()"
+        class="rounded-full px-4 py-1.5 text-xs font-mono font-semibold uppercase tracking-wider transition-opacity hover:opacity-90 cursor-pointer flex items-center gap-1.5"
+        style="background-color: var(--band-bg); color: var(--band-ink);"
+      >
+        <span>⎙ Print / Save as PDF Poster</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== FULL-PAGE FRAMED WALL POSTER ==================== -->
+  <div class="poster-wrapper">
+    <main class="poster-sheet rounded-sm">
+      <div class="poster-inner">
+
+        <!-- 1. TOP META BAR -->
+        <div class="rule-b px-4 sm:px-7 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] ink-secondary">
+          <div class="text-center sm:text-left">
+            ALMOST EVERYTHING <span class="opacity-45 mx-1">•</span> BOOK SUMMARY POSTER
+          </div>
+          <div class="font-semibold ink-primary tracking-[0.22em]">
+            JAMES ALLEN
+          </div>
+          <a
+            href="https://www.youtube.com/watch?v=dDHQe7fY8ok"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="accent-terra hover:underline font-medium text-center sm:text-right"
+          >
+            2027 TRANSFORMATION EDITION ↗
+          </a>
+        </div>
+
+        <!-- 2. HERO MASTHEAD -->
+        <header class="masthead-pad px-5 sm:px-10 pt-7 pb-5 text-center">
+          <h1 class="masthead-title font-serif uppercase tracking-[0.04em] leading-[0.94] text-[clamp(2.85rem,7.5vw,5.4rem)] ink-primary">
+            AS A MAN <span class="italic accent-terra font-normal">THINKETH</span>
+          </h1>
+          <p class="masthead-sub mt-2.5 text-xs sm:text-sm md:text-[15px] font-medium tracking-wide ink-secondary max-w-2xl mx-auto">
+            How to Become a Completely Different Person in 2027 — Six Timeless Lessons
+          </p>
+        </header>
+
+        <!-- Compact Full-Width Editorial Quote Strip -->
+        <div class="quote-strip rule-t rule-b px-5 sm:px-10 py-3 text-center" style="background-color: var(--callout-bg);">
+          <p class="font-serif italic text-xl sm:text-2xl tracking-wide ink-primary">
+            &ldquo;You don&rsquo;t get what you merely want—you get what you are.&rdquo;
+          </p>
+        </div>
+
+        <!-- 3. THE 6 LESSONS — TIGHT 2-COLUMN x 3-ROW EDITORIAL POSTER GRID -->
+        <section aria-label="Six Timeless Lessons" class="lessons-grid">
+
+          <!-- LESSON 01 -->
+          <article class="lesson-cell">
+            <div>
+              <div class="flex items-baseline justify-between gap-3 mb-2">
+                <div class="flex items-baseline gap-2.5">
+                  <span class="lesson-num font-serif text-3xl leading-none accent-sage">01</span>
+                  <h2 class="lesson-title font-sans font-bold uppercase tracking-[0.06em] text-sm sm:text-[15px] ink-primary">
+                    YOU ARE YOUR THOUGHTS
+                  </h2>
+                </div>
+                <span class="font-mono text-[9.5px] uppercase tracking-widest px-2 py-0.5 rounded-sm border shrink-0 accent-sage" style="border-color: var(--callout-border); background-color: var(--callout-bg);">
+                  MINDSET = ALGORITHM
+                </span>
+              </div>
+
+              <p class="lesson-body text-[13px] leading-relaxed ink-primary font-medium mb-1.5">
+                Your thoughts act as the architect of your life—you gradually become what you dwell on.
+              </p>
+              <p class="lesson-body text-[12.5px] leading-relaxed ink-secondary">
+                Your mind works like an algorithm highlighting what you expect. Dwelling on being &ldquo;unlucky&rdquo; or &ldquo;behind&rdquo; kills confidence in interviews and relationships; focusing on growth and learning directs your attention toward real opportunities.
+              </p>
+            </div>
+          </article>
+
+          <!-- LESSON 02 -->
+          <article class="lesson-cell">
+            <div>
+              <div class="flex items-baseline gap-2.5 mb-2">
+                <span class="lesson-num font-serif text-3xl leading-none accent-sage">02</span>
+                <h2 class="lesson-title font-sans font-bold uppercase tracking-[0.06em] text-sm sm:text-[15px] ink-primary">
+                  YOUR MIND IS A GARDEN
+                </h2>
+              </div>
+
+              <p class="lesson-body text-[13px] leading-relaxed ink-primary font-medium mb-1.5">
+                You are the gardener. Neglect a garden and it dries up or fills with weeds; tend it and it produces flowers and fruit.
+              </p>
+              <p class="lesson-body text-[12.5px] leading-relaxed ink-secondary">
+                Fear, jealousy (social-media comparison), and self-doubt create a wasteland. Cultivate gratitude, hope, and discipline instead.
+              </p>
+            </div>
+
+            <div class="callout-box rounded-sm px-3 py-2 text-[12px] leading-snug ink-primary">
+              <strong class="font-mono text-[10.5px] uppercase tracking-wider accent-sage mr-1">Daily Seed:</strong>
+              Reflect on at least 1 good thing that happened or that you accomplished each day.
+            </div>
+          </article>
+
+          <!-- LESSON 03 -->
+          <article class="lesson-cell">
+            <div>
+              <div class="flex items-baseline gap-2.5 mb-2">
+                <span class="lesson-num font-serif text-3xl leading-none accent-terra">03</span>
+                <h2 class="lesson-title font-sans font-bold uppercase tracking-[0.06em] text-sm sm:text-[15px] ink-primary">
+                  CIRCUMSTANCES REVEAL CHARACTER
+                </h2>
+              </div>
+
+              <p class="lesson-body text-[13px] leading-relaxed ink-primary font-medium mb-2">
+                Situations don&rsquo;t define you—they act as a mirror showing your true character through how you respond.
+              </p>
+
+              <!-- Compact 3-Row Response Mini-List -->
+              <ul class="lesson-body space-y-1 text-[12px] leading-snug ink-secondary">
+                <li>
+                  <span class="accent-terra font-bold mr-1">•</span>
+                  <strong class="ink-primary">Public insult:</strong> Pause &amp; regulate calmly instead of retaliating in anger.
+                </li>
+                <li>
+                  <span class="accent-terra font-bold mr-1">•</span>
+                  <strong class="ink-primary">Job loss:</strong> Ask how to improve instead of blaming the economy, AI, or government.
+                </li>
+                <li>
+                  <span class="accent-terra font-bold mr-1">•</span>
+                  <strong class="ink-primary">Rejection / breakup:</strong> Grow stronger instead of spiralling into negativity.
+                </li>
+              </ul>
+            </div>
+
+            <!-- Bottom Micro-Strip -->
+            <div class="rule-t pt-2 font-mono text-[10px] leading-relaxed ink-secondary">
+              <em class="not-italic font-semibold uppercase tracking-wider accent-terra">Extreme Moments:</em>
+              Success → Humility vs. Arrogance <span class="opacity-45">•</span>
+              Failure → Grit vs. Victimhood <span class="opacity-45">•</span>
+              Power → Honesty vs. Selfishness.
+            </div>
+          </article>
+
+          <!-- LESSON 04 -->
+          <article class="lesson-cell">
+            <div>
+              <div class="flex items-baseline gap-2.5 mb-2">
+                <span class="lesson-num font-serif text-3xl leading-none accent-terra">04</span>
+                <h2 class="lesson-title font-sans font-bold uppercase tracking-[0.06em] text-sm sm:text-[15px] ink-primary">
+                  THE POWER OF PURPOSE
+                </h2>
+              </div>
+
+              <p class="lesson-body text-[13px] leading-relaxed ink-primary font-medium mb-1.5">
+                Without a clear purpose, life is a ship without a rudder—drifting wherever the waves push it.
+              </p>
+              <p class="lesson-body text-[12.5px] leading-relaxed ink-secondary">
+                Even with good education and a steady job, purposelessness invites boredom and escapes like reels or TV. Genuine purpose channels focus so distractions naturally fade.
+              </p>
+            </div>
+
+            <!-- Highlighted Editorial Prompt Box -->
+            <div class="prompt-box rounded-sm px-3.5 py-2.5">
+              <div class="font-mono text-[9.5px] uppercase tracking-widest accent-terra mb-0.5">
+                COMPASS QUESTION
+              </div>
+              <p class="font-serif italic text-[17px] leading-snug ink-primary">
+                &ldquo;What would I do right now if I had no fear of failure?&rdquo;
+              </p>
+            </div>
+          </article>
+
+          <!-- LESSON 05 -->
+          <article class="lesson-cell">
+            <div>
+              <div class="flex items-baseline gap-2.5 mb-2">
+                <span class="lesson-num font-serif text-3xl leading-none accent-sage">05</span>
+                <h2 class="lesson-title font-sans font-bold uppercase tracking-[0.06em] text-sm sm:text-[15px] ink-primary">
+                  YOUR THOUGHTS AFFECT YOUR BODY
+                </h2>
+              </div>
+
+              <p class="lesson-body text-[13px] leading-relaxed ink-primary font-medium mb-1.5">
+                Mental states directly shape physical health. Fear spikes heart rate and anger tenses muscles; prolonged stress weakens immunity, disrupts sleep, and drains energy.
+              </p>
+              <p class="lesson-body text-[12.5px] leading-relaxed ink-secondary">
+                Just as you care for your body with workouts and skincare, train your mind daily.
+              </p>
+            </div>
+
+            <div class="callout-box rounded-sm px-3 py-2 text-[12px] leading-snug ink-primary">
+              <strong class="font-mono text-[10.5px] uppercase tracking-wider accent-sage mr-1">10-Min Mind Care:</strong>
+              Spend 10 minutes each day focusing on positive aspects of life, gratitude, or positive-emotion meditation.
+            </div>
+          </article>
+
+          <!-- LESSON 06 -->
+          <article class="lesson-cell">
+            <div>
+              <div class="flex items-baseline gap-2.5 mb-2">
+                <span class="lesson-num font-serif text-3xl leading-none accent-sage">06</span>
+                <h2 class="lesson-title font-sans font-bold uppercase tracking-[0.06em] text-sm sm:text-[15px] ink-primary">
+                  YOUR VISION BECOMES REALITY
+                </h2>
+              </div>
+
+              <p class="lesson-body text-[13px] leading-relaxed ink-primary font-medium mb-1.5">
+                Wanting success while secretly doubting your worth creates a clash between inner identity and outer goals. Shift your beliefs first—strong beliefs drive strong actions.
+              </p>
+              <p class="lesson-body text-[12.5px] leading-relaxed ink-secondary">
+                Like top athletes who mentally rehearse winning, your brain struggles to separate vivid imagination from reality.
+              </p>
+            </div>
+
+            <div class="callout-box rounded-sm px-3 py-2 text-[12px] leading-snug ink-primary">
+              <strong class="font-mono text-[10.5px] uppercase tracking-wider accent-sage mr-1">5-Min Bedtime Ritual:</strong>
+              Visualize the lifestyle, health, and person you want to become for 5 minutes every night before sleep.
+            </div>
+          </article>
+
+        </section>
+
+        <!-- 4. BOTTOM ACTION FORMULA BAND -->
+        <section aria-label="The Daily 2027 Practice" class="formula-band px-5 sm:px-8 py-5">
+          <div class="text-center font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] formula-gold mb-3.5">
+            THE DAILY 2027 PRACTICE
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-stretch">
+            <!-- Step 1 -->
+            <div class="relative rounded-sm border border-white/15 bg-white/[0.04] px-3.5 py-3 text-center flex flex-col justify-center">
+              <div class="font-mono text-xs font-semibold tracking-wider formula-gold">[1 GOOD SEED]</div>
+              <div class="mt-1 text-xs text-[#F8F5EE]/90 font-medium">Daily Gratitude Reflection</div>
+              <span class="hidden lg:flex items-center justify-center absolute -right-2.5 top-1/2 -translate-y-1/2 z-10 w-5 h-5 rounded-full bg-[#14281D] border border-white/20 font-mono text-xs formula-gold">+</span>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="relative rounded-sm border border-white/15 bg-white/[0.04] px-3.5 py-3 text-center flex flex-col justify-center">
+              <div class="font-mono text-xs font-semibold tracking-wider formula-gold">[10 MINS]</div>
+              <div class="mt-1 text-xs text-[#F8F5EE]/90 font-medium">Positive Mind Care</div>
+              <span class="hidden lg:flex items-center justify-center absolute -right-2.5 top-1/2 -translate-y-1/2 z-10 w-5 h-5 rounded-full bg-[#14281D] border border-white/20 font-mono text-xs formula-gold">+</span>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="relative rounded-sm border border-white/15 bg-white/[0.04] px-3.5 py-3 text-center flex flex-col justify-center">
+              <div class="font-mono text-xs font-semibold tracking-wider formula-gold">[5 MINS]</div>
+              <div class="mt-1 text-xs text-[#F8F5EE]/90 font-medium">Bedtime Visualization</div>
+              <span class="hidden lg:flex items-center justify-center absolute -right-2.5 top-1/2 -translate-y-1/2 z-10 w-5 h-5 rounded-full bg-[#14281D] border border-white/20 font-mono text-xs formula-gold">=</span>
+            </div>
+
+            <!-- Result -->
+            <div class="rounded-sm border border-[#E5B869]/55 bg-[#E5B869]/12 px-3.5 py-3 text-center flex flex-col justify-center">
+              <div class="font-mono text-xs font-bold tracking-wider formula-gold">[NEW IDENTITY]</div>
+              <div class="mt-1 text-xs text-[#F8F5EE] font-semibold">A Different Person in 2027</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. POSTER FOOTER BAR -->
+        <footer class="poster-footer rule-t px-4 sm:px-7 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono ink-secondary">
+          <div class="text-center sm:text-left">
+            Based on <em class="font-serif italic text-sm ink-primary">As a Man Thinketh</em> by James Allen
+            <span class="opacity-45 mx-1">•</span>
+            Summarised by
+            <a
+              href="https://www.youtube.com/@almosteverything"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ink-primary font-semibold hover:underline"
+            >
+              Almost Everything
+            </a>
+            (Tamil)
+          </div>
+
+          <a
+            href="https://www.youtube.com/watch?v=dDHQe7fY8ok"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="accent-sage font-semibold hover:underline shrink-0"
+          >
+            Watch full video on YouTube ↗
+          </a>
+        </footer>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Minimal Theme Toggle Script -->
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+      const themeDot = document.getElementById('theme-dot');
+
+      function applyTheme(mode) {
+        if (mode === 'midnight') {
+          htmlEl.classList.add('midnight');
+          themeLabel.textContent = 'Warm Paper';
+          themeDot.style.backgroundColor = '#F8F5EE';
+        } else {
+          htmlEl.classList.remove('midnight');
+          themeLabel.textContent = 'Midnight Botanical';
+          themeDot.style.backgroundColor = '#18221D';
+        }
+        try {
+          localStorage.setItem('aamt_poster_theme', mode);
+        } catch (e) {}
+      }
+
+      let initial = 'warm';
+      try {
+        initial = localStorage.getItem('aamt_poster_theme') || 'warm';
+      } catch (e) {}
+      applyTheme(initial);
+
+      toggleBtn.addEventListener('click', function () {
+        const next = htmlEl.classList.contains('midnight') ? 'warm' : 'midnight';
+        applyTheme(next);
+      });
+    })();
+  </script>
+</body>
+</html>
