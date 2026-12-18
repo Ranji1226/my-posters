@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Subtle Art of Not Giving a F*ck — Punk Zine Summary</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Archivo Black, Bebas Neue (Loud Punk Headlines) & Space Mono (Typewriter Body/Notes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            archivo: ['"Archivo Black"', 'sans-serif'],
+            bebas: ['"Bebas Neue"', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==================== DESIGN TOKENS: NEWSPRINT ZINE (LIGHT) vs XEROX NEGATIVE (DARK) ==================== */
+    :root {
+      --bg-canvas: #F2EFE9;
+      --bg-card: #FFFFFF;
+      --bg-card-alt: #FBF9F5;
+      --ink: #111111;
+      --ink-muted: #3A3A3A;
+      --orange: #FF5500;
+      --yellow: #FFE600;
+      --red: #E62E2E;
+      --green: #16A34A;
+      --shadow-color: #111111;
+      --halftone: rgba(17, 17, 17, 0.10);
+      --bar-bg: rgba(242, 239, 233, 0.94);
+    }
+
+    html.xerox {
+      --bg-canvas: #121212;
+      --bg-card: #1C1C1E;
+      --bg-card-alt: #242427;
+      --ink: #F2EFE9;
+      --ink-muted: #C2BFB8;
+      --orange: #FF5500;
+      --yellow: #FFE600;
+      --red: #FF4242;
+      --green: #22C55E;
+      --shadow-color: #FF5500;
+      --halftone: rgba(242, 239, 233, 0.08);
+      --bar-bg: rgba(18, 18, 18, 0.94);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: var(--ink);
+      font-family: 'Space Mono', monospace;
+      background-image: radial-gradient(var(--halftone) 1.4px, transparent 1.4px);
+      background-size: 16px 16px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      overflow-x: hidden;
+    }
+
+    /* Brutalist Borders & Hard Offset Shadows */
+    .zine-card {
+      background-color: var(--bg-card);
+      border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--shadow-color);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+    }
+
+    .zine-card-alt {
+      background-color: var(--bg-card-alt);
+      border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--shadow-color);
+    }
+
+    .zine-btn {
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--shadow-color);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      cursor: pointer;
+    }
+    .zine-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--shadow-color);
+    }
+    .zine-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--shadow-color);
+    }
+
+    /* Sticker / Tape Badges */
+    .sticker-tilt-l {
+      transform: rotate(-2.5deg);
+      border: 2.5px solid #111111;
+      box-shadow: 3px 3px 0 #111111;
+    }
+    .sticker-tilt-r {
+      transform: rotate(2deg);
+      border: 2.5px solid #111111;
+      box-shadow: 3px 3px 0 #111111;
+    }
+
+    /* Crossed-out Cliché Styling */
+    .cliche-strike {
+      position: relative;
+      display: inline-block;
+      text-decoration: line-through;
+      text-decoration-color: var(--red);
+      text-decoration-thickness: 3px;
+    }
+
+    /* Punk Marquee Ticker */
+    .marquee-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 3px solid var(--ink);
+      border-bottom: 3px solid var(--ink);
+      background-color: var(--yellow);
+      color: #111111;
+    }
+    .marquee-track {
+      display: inline-flex;
+      gap: 2.5rem;
+      animation: zineMarquee 22s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes zineMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Animated SVG Dashed Spiral */
+    @keyframes spiralFlow {
+      to { stroke-dashoffset: -36; }
+    }
+    .spiral-dash {
+      stroke-dasharray: 10 8;
+      animation: spiralFlow 0.9s linear infinite;
+    }
+
+    /* Active Step Pulse for Do Something Principle */
+    .step-active rect,
+    .step-active circle {
+      fill: #FFE600 !important;
+      stroke: #111111 !important;
+      stroke-width: 4 !important;
+    }
+    .step-active text {
+      fill: #111111 !important;
+    }
+
+    /* Sticky Top Bar */
+    .top-bar {
+      background-color: var(--bar-bg);
+      border-bottom: 3px solid var(--ink);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Print / Save PDF Rules */
+    @media print {
+      body {
+        background: #F2EFE9 !important;
+        background-image: none !important;
+        color: #111111 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .zine-card, .zine-card-alt {
+        box-shadow: 3px 3px 0 #111111 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .marquee-track {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Toast Notification (Replaces alert()) -->
+  <div id="toast" role="status" aria-live="polite" class="no-print fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-200 px-4 py-3 font-mono text-xs font-bold uppercase bg-[#FFE600] text-[#111111] border-[3px] border-[#111111] shadow-[5px_5px_0_#111111]">
+    <span id="toast-msg">STAMPED!</span>
+  </div>
+
+  <!-- ==================== STICKY TOP UTILITY BAR ==================== -->
+  <nav class="no-print sticky top-0 z-40 top-bar">
+    <div class="max-w-[1080px] mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="px-2 py-0.5 bg-[#FF5500] text-[#111111] font-archivo text-xs border-2 border-[#111111] shrink-0">ZINE #01</span>
+        <span class="font-mono text-xs font-bold uppercase tracking-wider truncate">
+          THE SUBTLE ART // MANSON
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="theme-toggle"
+          type="button"
+          class="zine-btn px-3 py-1.5 text-xs font-mono font-bold uppercase"
+          style="background-color: var(--bg-card); color: var(--ink);"
+          aria-label="Toggle Xerox Negative Dark Mode"
+        >
+          <span id="theme-label">XEROX DARK</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="window.print()"
+          class="zine-btn px-3 py-1.5 text-xs font-mono font-bold uppercase bg-[#FFE600] text-[#111111]"
+        >
+          ⎙ PRINT / SAVE PDF
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== PUNK MARQUEE TICKER ==================== -->
+  <div class="marquee-wrap py-2 font-bebas text-xl sm:text-2xl tracking-widest select-none" aria-hidden="true">
+    <div class="marquee-track">
+      <span>★ NO TOXIC POSITIVITY</span>
+      <span>✕ STOP TRYING TO BE HAPPY 24/7</span>
+      <span>★ CHOOSE YOUR STRUGGLE</span>
+      <span>✕ YOU ARE NOT SPECIAL</span>
+      <span>★ ACTION CREATES MOTIVATION</span>
+      <span>✕ LIMITED F*CKS AVAILABLE</span>
+      <!-- Duplicate for seamless loop -->
+      <span>★ NO TOXIC POSITIVITY</span>
+      <span>✕ STOP TRYING TO BE HAPPY 24/7</span>
+      <span>★ CHOOSE YOUR STRUGGLE</span>
+      <span>✕ YOU ARE NOT SPECIAL</span>
+      <span>★ ACTION CREATES MOTIVATION</span>
+      <span>✕ LIMITED F*CKS AVAILABLE</span>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN ZINE CONTAINER ==================== -->
+  <main class="max-w-[1080px] mx-auto px-4 pt-8 sm:pt-10 space-y-10">
+
+    <!-- ==================== 1. HERO SECTION (SAFETY ORANGE BLOCK) ==================== -->
+    <header class="relative bg-[#FF5500] text-[#111111] border-[4px] border-[#111111] shadow-[8px_8px_0_var(--shadow-color)] p-6 sm:p-10">
+      <!-- Tilted Sticker Badges -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <span class="sticker-tilt-l inline-block bg-[#FFE600] text-[#111111] font-mono text-xs font-bold uppercase px-3 py-1">
+          ANTI-SELF-HELP MANIFESTO
+        </span>
+        <span class="sticker-tilt-r inline-block bg-[#111111] text-[#F2EFE9] font-mono text-xs font-bold uppercase px-3 py-1">
+          NO TOXIC POSITIVITY
+        </span>
+      </div>
+
+      <h1 class="font-archivo uppercase leading-[0.94] tracking-tight text-[clamp(2.5rem,7.8vw,5.4rem)]">
+        THE SUBTLE ART OF NOT GIVING A F*CK
+      </h1>
+
+      <p class="mt-4 font-mono font-bold text-sm sm:text-base uppercase tracking-wide border-y-[3px] border-[#111111] py-2.5">
+        A Counterintuitive Approach to Living a Good Life — Mark Manson // Punk Zine Summary
+      </p>
+
+      <!-- Crossed-Out Clichés Bar -->
+      <div class="mt-5 flex flex-wrap items-center gap-3 font-mono text-xs sm:text-sm font-bold">
+        <span class="bg-[#111111] text-[#FFE600] px-2 py-1 uppercase">TRASHED CLICHÉS:</span>
+        <span class="bg-[#F2EFE9] px-2.5 py-1 border-2 border-[#111111] cliche-strike">&ldquo;FOLLOW YOUR PASSION&rdquo;</span>
+        <span class="bg-[#F2EFE9] px-2.5 py-1 border-2 border-[#111111] cliche-strike">&ldquo;STAY POSITIVE 24/7&rdquo;</span>
+        <span class="bg-[#F2EFE9] px-2.5 py-1 border-2 border-[#111111] cliche-strike">&ldquo;EVERYONE IS SPECIAL&rdquo;</span>
+      </div>
+
+      <!-- Core Thesis Callout -->
+      <div class="mt-6 bg-[#111111] text-[#F2EFE9] p-4 sm:p-5 border-[3px] border-[#111111] flex flex-col sm:flex-row sm:items-center gap-3">
+        <span class="font-bebas text-3xl text-[#FFE600] tracking-wider shrink-0">CORE THESIS &gt;&gt;</span>
+        <p class="font-mono text-sm sm:text-base font-bold leading-snug">
+          You have a limited number of f*cks to give. Stop spending them on garbage. Reserve them only for what is truly f*ck-worthy.
+        </p>
+      </div>
+    </header>
+
+    <!-- ==================== 2. INTERACTIVE INFOGRAPHIC 1: YOUR F*CK BUDGET ==================== -->
+    <section aria-labelledby="sec-budget" class="zine-card p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b-[3px] border-current">
+        <div>
+          <span class="inline-block px-2 py-0.5 bg-[#111111] text-[#FFE600] font-mono text-xs font-bold uppercase mb-2">
+            ISSUE 01 // INTERACTIVE ALLOCATOR
+          </span>
+          <h2 id="sec-budget" class="font-bebas text-4xl sm:text-5xl tracking-wide leading-none">
+            YOUR F*CK BUDGET (MAX: 10)
+          </h2>
+        </div>
+
+        <button
+          id="reset-budget-btn"
+          type="button"
+          class="zine-btn px-4 py-2 font-mono text-xs font-bold uppercase bg-[#FFE600] text-[#111111] self-start sm:self-auto"
+        >
+          ↺ RESET BUDGET
+        </button>
+      </div>
+
+      <!-- Live Segmented Meter -->
+      <div class="mt-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2 font-mono text-xs sm:text-sm font-bold uppercase">
+          <span>SPENT: <strong id="budget-spent" class="text-[#FF5500] text-base">0</strong> / 10</span>
+          <span>REMAINING: <strong id="budget-left" class="text-base">10</strong> F*CKS LEFT</span>
+        </div>
+
+        <div id="budget-meter" class="grid grid-cols-10 gap-1.5 h-8" aria-label="10-point budget meter">
+          <!-- 10 segments populated by JS -->
+        </div>
+      </div>
+
+      <!-- 6 Categories Grid -->
+      <div id="budget-categories" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Blunt Dynamic Verdict Box -->
+      <div id="budget-verdict" class="mt-6 p-4 sm:p-5 border-[3px] border-current bg-[#FFE600] text-[#111111]">
+        <div class="font-mono text-xs font-bold uppercase tracking-widest mb-1">MANSON&rsquo;S VERDICT:</div>
+        <p id="verdict-text" class="font-mono text-sm sm:text-base font-bold leading-snug">
+          You haven&rsquo;t allocated your f*cks yet. Click + to spend them—and choose wisely, because you only get 10.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 3. INTERACTIVE SVG INFOGRAPHIC 2: FEEDBACK LOOP FROM HELL ==================== -->
+    <section aria-labelledby="sec-loop" class="zine-card-alt p-6 sm:p-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b-[3px] border-current">
+        <div>
+          <span class="inline-block px-2 py-0.5 bg-[#E62E2E] text-[#FFFFFF] font-mono text-xs font-bold uppercase mb-2">
+            ISSUE 02 // THE BACKWARDS LAW
+          </span>
+          <h2 id="sec-loop" class="font-bebas text-4xl sm:text-5xl tracking-wide leading-none">
+            THE FEEDBACK LOOP FROM HELL
+          </h2>
+        </div>
+
+        <!-- Mode Toggle -->
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Feedback Loop Mode">
+          <button
+            id="mode-spiral-btn"
+            type="button"
+            class="zine-btn px-3.5 py-2 font-mono text-xs font-bold uppercase bg-[#E62E2E] text-[#FFFFFF]"
+          >
+            MODE A: THE SPIRAL
+          </button>
+          <button
+            id="mode-exit-btn"
+            type="button"
+            class="zine-btn px-3.5 py-2 font-mono text-xs font-bold uppercase"
+            style="background-color: var(--bg-card); color: var(--ink);"
+          >
+            MODE B: BACKWARDS LAW EXIT
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-6">
+        <!-- SVG Diagram -->
+        <div class="lg:col-span-7 p-4 border-[3px] border-current" style="background-color: var(--bg-card);">
+          <!-- MODE A: THE SPIRAL -->
+          <svg id="svg-spiral" viewBox="0 0 460 300" class="w-full h-auto" role="img" aria-label="Feedback Loop from Hell Spiral">
+            <defs>
+              <marker id="redArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#E62E2E" />
+              </marker>
+            </defs>
+
+            <!-- Chaotic Animated Loop Path -->
+            <ellipse cx="230" cy="150" rx="155" ry="96" fill="none" stroke="#E62E2E" stroke-width="4" class="spiral-dash" />
+            <ellipse cx="230" cy="150" rx="140" ry="82" fill="none" stroke="#FF5500" stroke-width="2" stroke-dasharray="4 6" />
+
+            <!-- Center Label -->
+            <rect x="155" y="122" width="150" height="56" fill="#111111" stroke="#FF5500" stroke-width="3" />
+            <text x="230" y="146" text-anchor="middle" font-family="Bebas Neue" font-size="22" fill="#FFE600" letter-spacing="1.5">SELF-HATE</text>
+            <text x="230" y="168" text-anchor="middle" font-family="Space Mono" font-size="11" font-weight="700" fill="#FF5500">SPIRAL LOOP</text>
+
+            <!-- Top Node -->
+            <rect x="135" y="16" width="190" height="44" fill="#FFE600" stroke="#111111" stroke-width="3" />
+            <text x="230" y="43" text-anchor="middle" font-family="Space Mono" font-size="12" font-weight="700" fill="#111111">1. FEEL ANXIOUS</text>
+
+            <!-- Right Node -->
+            <rect x="302" y="126" width="150" height="50" fill="#FF5500" stroke="#111111" stroke-width="3" />
+            <text x="377" y="147" text-anchor="middle" font-family="Space Mono" font-size="10.5" font-weight="700" fill="#111111">2. GET MAD AT</text>
+            <text x="377" y="163" text-anchor="middle" font-family="Space Mono" font-size="10.5" font-weight="700" fill="#111111">BEING ANXIOUS</text>
+
+            <!-- Bottom Node -->
+            <rect x="120" y="236" width="220" height="46" fill="#E62E2E" stroke="#111111" stroke-width="3" />
+            <text x="230" y="264" text-anchor="middle" font-family="Space Mono" font-size="12" font-weight="700" fill="#FFFFFF">3. FEEL EVEN WORSE</text>
+
+            <!-- Left Node -->
+            <rect x="8" y="128" width="136" height="46" fill="#111111" stroke="#E62E2E" stroke-width="3" />
+            <text x="76" y="156" text-anchor="middle" font-family="Space Mono" font-size="11" font-weight="700" fill="#FFE600">4. PANIC MORE</text>
+          </svg>
+
+          <!-- MODE B: THE BACKWARDS LAW EXIT -->
+          <svg id="svg-exit" viewBox="0 0 460 300" class="w-full h-auto hidden" role="img" aria-label="Backwards Law Exit Diagram">
+            <defs>
+              <marker id="inkArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#16A34A" />
+              </marker>
+            </defs>
+
+            <!-- Broken Loop Ghost -->
+            <ellipse cx="145" cy="150" rx="115" ry="88" fill="none" stroke="#E62E2E" stroke-width="2.5" stroke-dasharray="6 8" opacity="0.35" />
+
+            <!-- Step 1 -->
+            <rect x="24" y="42" width="180" height="52" fill="#FFE600" stroke="#111111" stroke-width="3" />
+            <text x="114" y="65" text-anchor="middle" font-family="Space Mono" font-size="11.5" font-weight="700" fill="#111111">1. FEEL ANXIOUS</text>
+            <text x="114" y="82" text-anchor="middle" font-family="Space Mono" font-size="9.5" fill="#111111">(Normal human emotion)</text>
+
+            <!-- Arrow Down -->
+            <line x1="114" y1="94" x2="114" y2="148" stroke="#16A34A" stroke-width="4" marker-end="url(#inkArrow)" />
+
+            <!-- Step 2: Accept It -->
+            <rect x="24" y="156" width="180" height="62" fill="#111111" stroke="#16A34A" stroke-width="3.5" />
+            <text x="114" y="182" text-anchor="middle" font-family="Space Mono" font-size="11.5" font-weight="700" fill="#FFE600">2. ACCEPT IT</text>
+            <text x="114" y="200" text-anchor="middle" font-family="Space Mono" font-size="9.5" fill="#F2EFE9">&ldquo;Yeah, I feel anxious.</text>
+            <text x="114" y="212" text-anchor="middle" font-family="Space Mono" font-size="9.5" fill="#F2EFE9">So what?&rdquo;</text>
+
+            <!-- Break Out Arrow -->
+            <line x1="204" y1="187" x2="274" y2="187" stroke="#16A34A" stroke-width="4" marker-end="url(#inkArrow)" />
+            <text x="239" y="176" text-anchor="middle" font-family="Space Mono" font-size="9" font-weight="700" fill="#16A34A">LOOP BROKEN</text>
+
+            <!-- Step 3: Calm & Clarity -->
+            <rect x="282" y="138" width="156" height="96" fill="#16A34A" stroke="#111111" stroke-width="3.5" />
+            <text x="360" y="175" text-anchor="middle" font-family="Bebas Neue" font-size="26" fill="#111111" letter-spacing="1">CALM &amp;</text>
+            <text x="360" y="201" text-anchor="middle" font-family="Bebas Neue" font-size="26" fill="#111111" letter-spacing="1">CLARITY</text>
+            <text x="360" y="222" text-anchor="middle" font-family="Space Mono" font-size="9.5" font-weight="700" fill="#FFFFFF">POSITIVE EXPERIENCE</text>
+          </svg>
+        </div>
+
+        <!-- Explanation Column -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="p-4 border-[3px] border-current bg-[#FFE600] text-[#111111]">
+            <div class="font-mono text-xs font-bold uppercase mb-1">ALAN WATTS&rsquo; BACKWARDS LAW:</div>
+            <p class="font-mono text-sm font-bold leading-relaxed">
+              The desire for a more positive experience is itself a negative experience. Paradoxically, the acceptance of one&rsquo;s negative experience is itself a positive experience.
+            </p>
+          </div>
+          <p id="loop-mode-caption" class="font-mono text-xs sm:text-sm leading-relaxed" style="color: var(--ink-muted);">
+            <strong style="color: var(--ink);">THE TRAP:</strong> You feel bad, then you feel bad about feeling bad—creating an infinite feedback loop. Stop fighting the feeling to pull the plug.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. CORE ZINE CHAPTERS GRID (4 ASYMMETRIC BRUTALIST CARDS) ==================== -->
+    <section aria-labelledby="sec-chapters">
+      <div class="mb-5 flex items-center justify-between gap-2">
+        <h2 id="sec-chapters" class="font-bebas text-4xl sm:text-5xl tracking-wide leading-none">
+          CORE ZINE MANIFESTO // 4 HARD TRUTHS
+        </h2>
+        <span class="hidden sm:inline-block font-mono text-xs font-bold uppercase px-2.5 py-1 bg-[#111111] text-[#F2EFE9]">
+          CH. 02 — 09
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <!-- Card 01 (7 cols) -->
+        <article class="md:col-span-7 zine-card p-6 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-archivo text-3xl text-[#FF5500]">01</span>
+              <span class="font-mono text-[11px] font-bold uppercase px-2 py-0.5 border-2 border-current">CH. 02</span>
+            </div>
+            <h3 class="font-bebas text-3xl tracking-wide mb-2">HAPPINESS IS A PROBLEM</h3>
+            <p class="font-mono text-xs sm:text-sm leading-relaxed" style="color: var(--ink-muted);">
+              Life is an endless series of problems. Happiness doesn&rsquo;t come from avoiding problems—it comes from <strong style="color: var(--ink);">solving</strong> them. Don&rsquo;t hope for a life without problems; hope for a life full of good problems.
+            </p>
+          </div>
+          <div class="p-3 bg-[#FFE600] text-[#111111] border-[2.5px] border-[#111111] font-mono text-xs sm:text-sm font-bold">
+            KEY QUESTION: &ldquo;What pain do you want to sustain?&rdquo;
+          </div>
+        </article>
+
+        <!-- Card 02 (5 cols) -->
+        <article class="md:col-span-5 zine-card-alt p-6 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-archivo text-3xl text-[#E62E2E]">02</span>
+              <span class="font-mono text-[11px] font-bold uppercase px-2 py-0.5 border-2 border-current">CH. 03</span>
+            </div>
+            <h3 class="font-bebas text-3xl tracking-wide mb-2">YOU ARE NOT SPECIAL</h3>
+            <p class="font-mono text-xs sm:text-sm leading-relaxed" style="color: var(--ink-muted);">
+              Entitlement wears two masks: <strong style="color: var(--ink);">grandiosity</strong> (&ldquo;I&rsquo;m awesome and deserve everything&rdquo;) and <strong style="color: var(--ink);">victimhood</strong> (&ldquo;I suck and everyone owes me&rdquo;). Real growth starts when you accept being average in most things.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 03 (5 cols) -->
+        <article class="md:col-span-5 zine-card-alt p-6 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-archivo text-3xl text-[#FF5500]">03</span>
+              <span class="font-mono text-[11px] font-bold uppercase px-2 py-0.5 border-2 border-current">CH. 06</span>
+            </div>
+            <h3 class="font-bebas text-3xl tracking-wide mb-2">YOU&rsquo;RE WRONG ABOUT EVERYTHING</h3>
+            <p class="font-mono text-xs sm:text-sm leading-relaxed" style="color: var(--ink-muted);">
+              Certainty is the enemy of growth. <strong style="color: var(--ink);">Manson&rsquo;s Law of Avoidance:</strong> the more something threatens your identity, the harder you will avoid doing it. Hold your beliefs loosely.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 04 (7 cols) -->
+        <article class="md:col-span-7 zine-card p-6 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-archivo text-3xl text-[#E62E2E]">04</span>
+              <span class="font-mono text-[11px] font-bold uppercase px-2 py-0.5 border-2 border-current">CH. 08 — 09</span>
+            </div>
+            <h3 class="font-bebas text-3xl tracking-wide mb-2">SAYING NO &amp; MEMENTO MORI</h3>
+            <p class="font-mono text-xs sm:text-sm leading-relaxed" style="color: var(--ink-muted);">
+              True freedom comes from <strong style="color: var(--ink);">commitment</strong>—saying NO to alternatives so you can experience depth over breadth. And remembering you will die (<strong style="color: var(--ink);">Memento Mori</strong>) instantly strips away trivial anxieties.
+            </p>
+          </div>
+          <div class="p-3 bg-[#111111] text-[#FFE600] border-[2.5px] border-[#FF5500] font-mono text-xs font-bold uppercase">
+            REJECTION MAKES YOUR LIFE BETTER. COMMIT TO WHAT MATTERS.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 5. INTERACTIVE COMPARISON MATRIX: GOOD VS SHITTY VALUES ==================== -->
+    <section aria-labelledby="sec-values" class="zine-card p-6 sm:p-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b-[3px] border-current">
+        <div>
+          <span class="inline-block px-2 py-0.5 bg-[#111111] text-[#FFE600] font-mono text-xs font-bold uppercase mb-2">
+            ISSUE 04 // VALUE AUDIT
+          </span>
+          <h2 id="sec-values" class="font-bebas text-4xl sm:text-5xl tracking-wide leading-none">
+            GOOD VALUES VS. SHITTY VALUES
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter Values">
+          <button type="button" data-vfilter="all" class="val-filter-btn zine-btn px-3 py-1.5 font-mono text-xs font-bold uppercase bg-[#111111] text-[#FFE600]">SHOW ALL</button>
+          <button type="button" data-vfilter="good" class="val-filter-btn zine-btn px-3 py-1.5 font-mono text-xs font-bold uppercase" style="background-color: var(--bg-card); color: var(--ink);">✓ GOOD VALUES</button>
+          <button type="button" data-vfilter="shitty" class="val-filter-btn zine-btn px-3 py-1.5 font-mono text-xs font-bold uppercase" style="background-color: var(--bg-card); color: var(--ink);">✕ SHITTY VALUES</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6">
+        <!-- GOOD VALUES COLUMN -->
+        <div id="col-good-values" class="border-[3px] border-current p-5" style="background-color: var(--bg-card-alt);">
+          <div class="flex items-center gap-2 pb-3 mb-4 border-b-[3px] border-current">
+            <span class="w-8 h-8 flex items-center justify-center bg-[#16A34A] text-[#111111] font-archivo text-xl border-2 border-[#111111]">✓</span>
+            <div>
+              <h3 class="font-bebas text-2xl leading-none">GOOD VALUES</h3>
+              <p class="font-mono text-[11px] font-bold uppercase text-[#16A34A]">Reality-Based • Constructive • Controllable</p>
+            </div>
+          </div>
+
+          <ul class="space-y-3 font-mono text-xs sm:text-sm">
+            <li class="p-3 border-2 border-current" style="background-color: var(--bg-card);">
+              <strong>✓ HONESTY</strong> — <span style="color: var(--ink-muted);">You control it 100%. Builds real trust.</span>
+            </li>
+            <li class="p-3 border-2 border-current" style="background-color: var(--bg-card);">
+              <strong>✓ CURIOSITY</strong> — <span style="color: var(--ink-muted);">Keeps you learning instead of defending ego.</span>
+            </li>
+            <li class="p-3 border-2 border-current" style="background-color: var(--bg-card);">
+              <strong>✓ VULNERABILITY</strong> — <span style="color: var(--ink-muted);">Real strength is admitting flaws without shame.</span>
+            </li>
+            <li class="p-3 border-2 border-current" style="background-color: var(--bg-card);">
+              <strong>✓ SELF-RESPECT</strong> — <span style="color: var(--ink-muted);">Sets boundaries without needing applause.</span>
+            </li>
+            <li class="p-3 border-2 border-current" style="background-color: var(--bg-card);">
+              <strong>✓ HUMILITY</strong> — <span style="color: var(--ink-muted);">Lets you admit you&rsquo;re wrong and upgrade fast.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- SHITTY VALUES COLUMN -->
+        <div id="col-shitty-values" class="border-[3px] border-current p-5" style="background-color: var(--bg-card-alt);">
+          <div class="flex items-center gap-2 pb-3 mb-4 border-b-[3px] border-current">
+            <span class="w-8 h-8 flex items-center justify-center bg-[#E62E2E] text-[#FFFFFF] font-archivo text-xl border-2 border-[#111111]">✕</span>
+            <div>
+              <h3 class="font-bebas text-2xl leading-none">SHITTY VALUES</h3>
+              <p class="font-mono text-[11px] font-bold uppercase text-[#E62E2E]">Superstitious • Destructive • Uncontrollable</p>
+            </div>
+          </div>
+
+          <ul class="space-y-3 font-mono text-xs sm:text-sm">
+            <li class="p-3 border-2 border-current" style="background-color: var(--bg-card);">
+              <strong class="text-[#E62E2E]">✕ PLEASURE</strong> — <span style="color: var(--ink-muted);">A side-effect, not a cause. Chasing it breeds emptiness.</span>
+            </li>
+            <li class="p-3 border-2 border-current" style="background-color: var(--bg-card);">
+              <strong class="text-[#E62E2E]">✕ MATERIAL SUCCESS</strong> — <span style="color: var(--ink-muted);">Endless comparison treadmill; never enough.</span>
+            </li>
+            <li class="p-3 border-2 border-current" style="background-color: var(--bg-card);">
+              <strong class="text-[#E62E2E]">✕ ALWAYS BEING RIGHT</strong> — <span style="color: var(--ink-muted);">Blocks learning and ruins relationships.</span>
+            </li>
+            <li class="p-3 border-2 border-current" style="background-color: var(--bg-card);">
+              <strong class="text-[#E62E2E]">✕ STAYING POSITIVE</strong> — <span style="color: var(--ink-muted);">Denying negative emotions makes them fester.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. INTERACTIVE WIDGET: FAULT VS. RESPONSIBILITY SWITCHER ==================== -->
+    <section aria-labelledby="sec-fault" class="zine-card-alt p-6 sm:p-8">
+      <div class="pb-5 border-b-[3px] border-current">
+        <span class="inline-block px-2 py-0.5 bg-[#FF5500] text-[#111111] font-mono text-xs font-bold uppercase mb-2">
+          ISSUE 05 // OWNERSHIP
+        </span>
+        <h2 id="sec-fault" class="font-bebas text-4xl sm:text-5xl tracking-wide leading-none">
+          FAULT VS. RESPONSIBILITY
+        </h2>
+        <p class="mt-2 font-mono text-xs sm:text-sm font-bold" style="color: var(--ink-muted);">
+          It may not be your fault, but it is ALWAYS your responsibility.
+        </p>
+      </div>
+
+      <!-- 3 Scenario Tabs -->
+      <div class="flex flex-wrap gap-2.5 pt-5" role="tablist" aria-label="Real-world scenarios">
+        <button type="button" data-scenario="layoff" class="scenario-tab zine-btn px-4 py-2 font-mono text-xs font-bold uppercase bg-[#111111] text-[#FFE600]">
+          01. UNFAIR LAYOFF
+        </button>
+        <button type="button" data-scenario="upbringing" class="scenario-tab zine-btn px-4 py-2 font-mono text-xs font-bold uppercase" style="background-color: var(--bg-card); color: var(--ink);">
+          02. TOXIC UPBRINGING
+        </button>
+        <button type="button" data-scenario="betrayal" class="scenario-tab zine-btn px-4 py-2 font-mono text-xs font-bold uppercase" style="background-color: var(--bg-card); color: var(--ink);">
+          03. PARTNER BETRAYAL
+        </button>
+      </div>
+
+      <!-- Contrasting Boxes -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-5">
+        <div class="p-5 border-[3px] border-[#E62E2E]" style="background-color: var(--bg-card);">
+          <div class="font-mono text-xs font-bold uppercase text-[#E62E2E] mb-2">✕ FAULT / VICTIM TRAP</div>
+          <p id="fault-text" class="font-mono text-sm leading-relaxed cliche-strike" style="color: var(--ink-muted);">
+            &ldquo;Management is corrupt and the economy is rigged. I&rsquo;ll spend the next six months bitter and waiting for someone to fix it.&rdquo;
+          </p>
+        </div>
+
+        <div class="p-5 border-[3px] border-[#111111] bg-[#FF5500] text-[#111111]">
+          <div class="font-mono text-xs font-bold uppercase bg-[#111111] text-[#FFE600] inline-block px-2 py-0.5 mb-2">✓ RESPONSIBILITY MOVE</div>
+          <p id="resp-text" class="font-mono text-sm font-bold leading-relaxed">
+            &ldquo;Getting laid off wasn&rsquo;t my fault—but updating my skills, cutting burn rate, and hunting for a better role today is 100% my responsibility.&rdquo;
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. INTERACTIVE SVG INFOGRAPHIC 3: THE "DO SOMETHING" PRINCIPLE ==================== -->
+    <section aria-labelledby="sec-dosomething" class="zine-card p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b-[3px] border-current">
+        <div>
+          <span class="inline-block px-2 py-0.5 bg-[#111111] text-[#FFE600] font-mono text-xs font-bold uppercase mb-2">
+            ISSUE 07 // MOMENTUM
+          </span>
+          <h2 id="sec-dosomething" class="font-bebas text-4xl sm:text-5xl tracking-wide leading-none">
+            THE &ldquo;DO SOMETHING&rdquo; PRINCIPLE
+          </h2>
+        </div>
+
+        <button
+          id="simulate-action-btn"
+          type="button"
+          class="zine-btn px-4 py-2.5 font-mono text-xs font-bold uppercase bg-[#FF5500] text-[#111111]"
+        >
+          ▶ SIMULATE SMALL ACTION
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 items-center">
+        <!-- Myth Box (Left) -->
+        <div class="lg:col-span-5 p-4 border-[3px] border-current" style="background-color: var(--bg-card-alt);">
+          <div class="font-mono text-xs font-bold uppercase text-[#E62E2E] mb-3">✕ THE MYTH (WHY YOU STALL)</div>
+          <svg viewBox="0 0 360 110" class="w-full h-auto" role="img" aria-label="Myth: Inspiration to Motivation to Action">
+            <rect x="6" y="30" width="100" height="46" fill="#FFFFFF" stroke="#111111" stroke-width="2.5" />
+            <text x="56" y="57" text-anchor="middle" font-family="Space Mono" font-size="10" font-weight="700" fill="#111111">INSPIRATION</text>
+
+            <text x="118" y="59" text-anchor="middle" font-family="Space Mono" font-size="16" font-weight="700" fill="#E62E2E">→</text>
+
+            <rect x="130" y="30" width="100" height="46" fill="#FFFFFF" stroke="#111111" stroke-width="2.5" />
+            <text x="180" y="57" text-anchor="middle" font-family="Space Mono" font-size="10" font-weight="700" fill="#111111">MOTIVATION</text>
+
+            <text x="242" y="59" text-anchor="middle" font-family="Space Mono" font-size="16" font-weight="700" fill="#E62E2E">→</text>
+
+            <rect x="254" y="30" width="100" height="46" fill="#FFFFFF" stroke="#111111" stroke-width="2.5" />
+            <text x="304" y="57" text-anchor="middle" font-family="Space Mono" font-size="10" font-weight="700" fill="#111111">ACTION</text>
+
+            <!-- Big Red X slash -->
+            <line x1="20" y1="16" x2="340" y2="94" stroke="#E62E2E" stroke-width="3.5" opacity="0.7" />
+          </svg>
+          <p class="mt-2 font-mono text-xs" style="color: var(--ink-muted);">
+            Waiting to &ldquo;feel inspired&rdquo; keeps you stuck on the couch forever.
+          </p>
+        </div>
+
+        <!-- Reality Animated Cycle (Right) -->
+        <div class="lg:col-span-7 p-4 border-[3px] border-current" style="background-color: var(--bg-card-alt);">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-xs font-bold uppercase text-[#16A34A]">✓ REALITY (INFINITE LOOP)</span>
+            <span id="sim-status" class="font-mono text-[11px] font-bold uppercase text-[#FF5500]">READY</span>
+          </div>
+
+          <svg viewBox="0 0 460 155" class="w-full h-auto" role="img" aria-label="Reality: Action to Inspiration to Motivation to Action">
+            <!-- Step 1: ACTION -->
+            <g id="ds-step-0">
+              <rect x="12" y="28" width="122" height="52" fill="#111111" stroke="#FF5500" stroke-width="3" />
+              <text x="73" y="51" text-anchor="middle" font-family="Space Mono" font-size="12" font-weight="700" fill="#FFE600">1. ACTION</text>
+              <text x="73" y="68" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#F2EFE9">(Do 1 tiny thing)</text>
+            </g>
+
+            <text x="150" y="60" text-anchor="middle" font-family="Space Mono" font-size="18" font-weight="700" fill="#FF5500">→</text>
+
+            <!-- Step 2: INSPIRATION -->
+            <g id="ds-step-1">
+              <rect x="168" y="28" width="124" height="52" fill="#111111" stroke="#FF5500" stroke-width="3" />
+              <text x="230" y="51" text-anchor="middle" font-family="Space Mono" font-size="11.5" font-weight="700" fill="#FFE600">2. INSPIRATION</text>
+              <text x="230" y="68" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#F2EFE9">(Spark ignites)</text>
+            </g>
+
+            <text x="308" y="60" text-anchor="middle" font-family="Space Mono" font-size="18" font-weight="700" fill="#FF5500">→</text>
+
+            <!-- Step 3: MOTIVATION -->
+            <g id="ds-step-2">
+              <rect x="326" y="28" width="122" height="52" fill="#111111" stroke="#FF5500" stroke-width="3" />
+              <text x="387" y="51" text-anchor="middle" font-family="Space Mono" font-size="11.5" font-weight="700" fill="#FFE600">3. MOTIVATION</text>
+              <text x="387" y="68" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#F2EFE9">(Fuel for more)</text>
+            </g>
+
+            <!-- Return Loop Arrow -->
+            <path d="M 387 80 L 387 126 L 73 126 L 73 86" fill="none" stroke="#FF5500" stroke-width="3.5" stroke-dasharray="8 6" />
+            <polygon points="67,92 79,92 73,80" fill="#FF5500" />
+            <text x="230" y="119" text-anchor="middle" font-family="Space Mono" font-size="10" font-weight="700" fill="#FF5500">MORE ACTION ↺</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. INTERACTIVE FOOTER CARD: MY F*CK-IT MANIFESTO ==================== -->
+    <section aria-labelledby="sec-manifesto" class="zine-card p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b-[3px] border-current">
+        <div>
+          <span class="inline-block px-2 py-0.5 bg-[#FFE600] text-[#111111] font-mono text-xs font-bold uppercase border-2 border-[#111111] mb-2">
+            PERSONAL ZINE PAGE // AUTO-SAVED
+          </span>
+          <h2 id="sec-manifesto" class="font-bebas text-4xl sm:text-5xl tracking-wide leading-none">
+            MY F*CK-IT MANIFESTO
+          </h2>
+        </div>
+        <span class="font-mono text-xs font-bold uppercase" style="color: var(--ink-muted);">SAVED IN BROWSER</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 items-start">
+        <!-- Inputs -->
+        <div class="lg:col-span-6 space-y-4">
+          <div>
+            <label for="m-stop-1" class="block font-mono text-xs font-bold uppercase text-[#E62E2E] mb-1">
+              ✕ STOP GIVING A F*CK ABOUT #1:
+            </label>
+            <input id="m-stop-1" type="text" maxlength="80" placeholder="e.g., Random people's opinions on social media" class="w-full px-3 py-2.5 font-mono text-xs sm:text-sm border-[2.5px] border-current focus:outline-none focus:bg-[#FFE600] focus:text-[#111111]" style="background-color: var(--bg-card-alt); color: var(--ink);" />
+          </div>
+
+          <div>
+            <label for="m-stop-2" class="block font-mono text-xs font-bold uppercase text-[#E62E2E] mb-1">
+              ✕ STOP GIVING A F*CK ABOUT #2:
+            </label>
+            <input id="m-stop-2" type="text" maxlength="80" placeholder="e.g., Looking busy instead of doing real work" class="w-full px-3 py-2.5 font-mono text-xs sm:text-sm border-[2.5px] border-current focus:outline-none focus:bg-[#FFE600] focus:text-[#111111]" style="background-color: var(--bg-card-alt); color: var(--ink);" />
+          </div>
+
+          <div>
+            <label for="m-keep-1" class="block font-mono text-xs font-bold uppercase text-[#16A34A] mb-1">
+              ✓ PAIN / VALUE I CHOOSE TO SUSTAIN #1:
+            </label>
+            <input id="m-keep-1" type="text" maxlength="80" placeholder="e.g., Daily discomfort of building my craft" class="w-full px-3 py-2.5 font-mono text-xs sm:text-sm border-[2.5px] border-current focus:outline-none focus:bg-[#FFE600] focus:text-[#111111]" style="background-color: var(--bg-card-alt); color: var(--ink);" />
+          </div>
+
+          <div>
+            <label for="m-keep-2" class="block font-mono text-xs font-bold uppercase text-[#16A34A] mb-1">
+              ✓ PAIN / VALUE I CHOOSE TO SUSTAIN #2:
+            </label>
+            <input id="m-keep-2" type="text" maxlength="80" placeholder="e.g., Brutal honesty with the people I love" class="w-full px-3 py-2.5 font-mono text-xs sm:text-sm border-[2.5px] border-current focus:outline-none focus:bg-[#FFE600] focus:text-[#111111]" style="background-color: var(--bg-card-alt); color: var(--ink);" />
+          </div>
+        </div>
+
+        <!-- Live Stamped Preview -->
+        <div class="lg:col-span-6 p-5 border-[3px] border-[#111111] bg-[#FBF9F5] text-[#111111] shadow-[6px_6px_0_#FF5500]">
+          <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b-[3px] border-[#111111]">
+            <span class="font-bebas text-2xl tracking-wider">OFFICIAL MANIFESTO</span>
+            <span class="px-2 py-0.5 bg-[#111111] text-[#FFE600] font-mono text-[10px] font-bold uppercase">NO EXCUSES</span>
+          </div>
+
+          <div class="space-y-4 font-mono text-xs sm:text-sm">
+            <div>
+              <div class="font-bold uppercase text-[#E62E2E] mb-1">OFFICIALLY DONE WITH:</div>
+              <ul class="space-y-1.5 font-bold">
+                <li>✕ <span id="prev-stop-1" class="cliche-strike">Random people&rsquo;s opinions on social media</span></li>
+                <li>✕ <span id="prev-stop-2" class="cliche-strike">Looking busy instead of doing real work</span></li>
+              </ul>
+            </div>
+
+            <div class="pt-3 border-t-2 border-[#111111]">
+              <div class="font-bold uppercase text-[#16A34A] mb-1">PAINS I CHOOSE TO SUSTAIN:</div>
+              <ul class="space-y-1.5 font-bold">
+                <li>✓ <span id="prev-keep-1">Daily discomfort of building my craft</span></li>
+                <li>✓ <span id="prev-keep-2">Brutal honesty with the people I love</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <button
+            id="copy-manifesto-btn"
+            type="button"
+            class="no-print mt-6 w-full zine-btn py-3 px-4 bg-[#FF5500] text-[#111111] font-archivo uppercase text-sm tracking-wide"
+          >
+            STAMP &amp; COPY MANIFESTO
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center font-mono text-xs font-bold uppercase pt-2 pb-6" style="color: var(--ink-muted);">
+      PUNK ZINE SUMMARY OF &ldquo;THE SUBTLE ART OF NOT GIVING A F*CK&rdquo; BY MARK MANSON
+    </footer>
+
+  </main>
+
+  <!-- ==================== SELF-CONTAINED INTERACTIVE JS ==================== -->
+  <script>
+    (function () {
+      /* ---------- TOAST HELPER ---------- */
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+        toast.classList.add('translate-y-0', 'opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+          toast.classList.remove('translate-y-0', 'opacity-100');
+        }, 2300);
+      }
+
+      /* ---------- 1. XEROX NEGATIVE DARK MODE TOGGLE ---------- */
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(mode) {
+        if (mode === 'xerox') {
+          htmlEl.classList.add('xerox');
+          themeLabel.textContent = 'NEWSPRINT LIGHT';
+        } else {
+          htmlEl.classList.remove('xerox');
+          themeLabel.textContent = 'XEROX DARK';
+        }
+        try { localStorage.setItem('subtle_art_theme', mode); } catch (e) {}
+      }
+
+      let initTheme = 'light';
+      try { initTheme = localStorage.getItem('subtle_art_theme') || 'light'; } catch (e) {}
+      applyTheme(initTheme);
+
+      themeBtn.addEventListener('click', () => {
+        applyTheme(htmlEl.classList.contains('xerox') ? 'light' : 'xerox');
+      });
+
+      /* ---------- 2. YOUR F*CK BUDGET (MAX 10) ---------- */
+      const MAX_BUDGET = 10;
+      const categories = [
+        { id: 'work', name: 'Meaningful Work & Craft', type: 'good', val: 3 },
+        { id: 'relationships', name: 'Close Relationships & Honesty', type: 'good', val: 3 },
+        { id: 'health', name: 'Physical & Mental Health', type: 'good', val: 2 },
+        { id: 'strangers', name: 'What Strangers Think', type: 'garbage', val: 0 },
+        { id: 'traffic', name: 'Traffic, Delays & Minor Inconveniences', type: 'garbage', val: 0 },
+        { id: 'drama', name: 'Social Media Drama & Status', type: 'garbage', val: 0 }
+      ];
+
+      const meterEl = document.getElementById('budget-meter');
+      const catWrap = document.getElementById('budget-categories');
+      const spentEl = document.getElementById('budget-spent');
+      const leftEl = document.getElementById('budget-left');
+      const verdictText = document.getElementById('verdict-text');
+
+      function renderBudget() {
+        const totalSpent = categories.reduce((sum, c) => sum + c.val, 0);
+        const goodSpent = categories.filter(c => c.type === 'good').reduce((s, c) => s + c.val, 0);
+        const garbageSpent = categories.filter(c => c.type === 'garbage').reduce((s, c) => s + c.val, 0);
+        const remaining = MAX_BUDGET - totalSpent;
+
+        spentEl.textContent = totalSpent;
+        leftEl.textContent = remaining;
+
+        // Render 10-segment meter
+        meterEl.innerHTML = '';
+        for (let i = 0; i < MAX_BUDGET; i++) {
+          const seg = document.createElement('div');
+          seg.className = 'border-2 border-current h-full transition-colors';
+          if (i < goodSpent) {
+            seg.style.backgroundColor = '#16A34A';
+          } else if (i < goodSpent + garbageSpent) {
+            seg.style.backgroundColor = '#E62E2E';
+          } else {
+            seg.style.backgroundColor = 'transparent';
+          }
+          meterEl.appendChild(seg);
+        }
+
+        // Render category controls
+        catWrap.innerHTML = '';
+        categories.forEach((cat) => {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 border-[2.5px] border-current flex items-center justify-between gap-3';
+          row.style.backgroundColor = 'var(--bg-card-alt)';
+
+          const badgeColor = cat.type === 'good' ? '#16A34A' : '#E62E2E';
+          const badgeLabel = cat.type === 'good' ? 'GOOD VALUE' : 'GARBAGE';
+
+          row.innerHTML = `
+            <div class="min-w-0">
+              <span class="inline-block font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 text-[#FFFFFF]" style="background-color:${badgeColor};">${badgeLabel}</span>
+              <div class="font-mono text-xs sm:text-sm font-bold mt-1 leading-snug">${cat.name}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" data-id="${cat.id}" data-delta="-1" class="budget-adj w-8 h-8 border-2 border-current font-mono font-bold text-base flex items-center justify-center cursor-pointer" style="background-color: var(--bg-card); color: var(--ink);" aria-label="Decrease ${cat.name}">−</button>
+              <span class="w-6 text-center font-archivo text-lg">${cat.val}</span>
+              <button type="button" data-id="${cat.id}" data-delta="1" class="budget-adj w-8 h-8 border-2 border-current font-mono font-bold text-base flex items-center justify-center cursor-pointer bg-[#FF5500] text-[#111111]" aria-label="Increase ${cat.name}">+</button>
+            </div>
+          `;
+          catWrap.appendChild(row);
+        });
+
+        // Attach +/- listeners
+        document.querySelectorAll('.budget-adj').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const cat = categories.find(c => c.id === btn.dataset.id);
+            const delta = parseInt(btn.dataset.delta, 10);
+            const currentTotal = categories.reduce((s, c) => s + c.val, 0);
+            if (delta > 0 && currentTotal >= MAX_BUDGET) {
+              showToast('OUT OF F*CKS! REMOVE ONE FIRST.');
+              return;
+            }
+            if (delta < 0 && cat.val <= 0) return;
+            cat.val += delta;
+            renderBudget();
+          });
+        });
+
+        // Dynamic blunt verdict
+        if (totalSpent === 0) {
+          verdictText.textContent = 'Zero f*cks spent? Indifference isn’t cool—it’s just hiding. Pick something that actually matters.';
+        } else if (garbageSpent >= 5) {
+          verdictText.textContent = `BRUTAL ROAST: You just burned ${garbageSpent} of your 10 f*cks on garbage. No wonder you’re exhausted—reclaim your budget immediately.`;
+        } else if (garbageSpent > 0) {
+          verdictText.textContent = `MEH: You invested ${goodSpent} in real values, but you’re still leaking ${garbageSpent} f*ck(s) on trivial nonsense. Cut the leaks.`;
+        } else {
+          verdictText.textContent = `SOLID: ${goodSpent}/10 spent strictly on high-value pillars and ZERO on garbage. That’s the subtle art in action.`;
+        }
+      }
+
+      document.getElementById('reset-budget-btn').addEventListener('click', () => {
+        categories.forEach(c => { c.val = 0; });
+        renderBudget();
+        showToast('BUDGET RESET TO 0/10');
+      });
+
+      renderBudget();
+
+      /* ---------- 3. FEEDBACK LOOP FROM HELL TOGGLE ---------- */
+      const modeSpiralBtn = document.getElementById('mode-spiral-btn');
+      const modeExitBtn = document.getElementById('mode-exit-btn');
+      const svgSpiral = document.getElementById('svg-spiral');
+      const svgExit = document.getElementById('svg-exit');
+      const loopCaption = document.getElementById('loop-mode-caption');
+
+      function setLoopMode(mode) {
+        if (mode === 'spiral') {
+          svgSpiral.classList.remove('hidden');
+          svgExit.classList.add('hidden');
+          modeSpiralBtn.style.backgroundColor = '#E62E2E';
+          modeSpiralBtn.style.color = '#FFFFFF';
+          modeExitBtn.style.backgroundColor = 'var(--bg-card)';
+          modeExitBtn.style.color = 'var(--ink)';
+          loopCaption.innerHTML = '<strong style="color: var(--ink);">THE TRAP:</strong> You feel bad, then you feel bad about feeling bad—creating an infinite feedback loop. Stop fighting the feeling to pull the plug.';
+        } else {
+          svgSpiral.classList.add('hidden');
+          svgExit.classList.remove('hidden');
+          modeExitBtn.style.backgroundColor = '#16A34A';
+          modeExitBtn.style.color = '#111111';
+          modeSpiralBtn.style.backgroundColor = 'var(--bg-card)';
+          modeSpiralBtn.style.color = 'var(--ink)';
+          loopCaption.innerHTML = '<strong style="color: var(--ink);">THE EXIT:</strong> Giving up the fight against anxiety breaks the loop instantly. Accepting a negative emotion turns it into calm clarity.';
+        }
+      }
+
+      modeSpiralBtn.addEventListener('click', () => setLoopMode('spiral'));
+      modeExitBtn.addEventListener('click', () => setLoopMode('exit'));
+
+      /* ---------- 4. GOOD VS SHITTY VALUES FILTER ---------- */
+      const valBtns = document.querySelectorAll('.val-filter-btn');
+      const colGood = document.getElementById('col-good-values');
+      const colShitty = document.getElementById('col-shitty-values');
+
+      valBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const f = btn.dataset.vfilter;
+          valBtns.forEach((b) => {
+            const active = b === btn;
+            b.style.backgroundColor = active ? '#111111' : 'var(--bg-card)';
+            b.style.color = active ? '#FFE600' : 'var(--ink)';
+          });
+          colGood.classList.toggle('hidden', f === 'shitty');
+          colShitty.classList.toggle('hidden', f === 'good');
+        });
+      });
+
+      /* ---------- 5. FAULT VS RESPONSIBILITY SWITCHER ---------- */
+      const scenarios = {
+        layoff: {
+          fault: '“Management is corrupt and the economy is rigged. I’ll spend the next six months bitter and waiting for someone to fix it.”',
+          resp: '“Getting laid off wasn’t my fault—but updating my skills, cutting burn rate, and hunting for a better role today is 100% my responsibility.”'
+        },
+        upbringing: {
+          fault: '“My parents messed me up, so I’m permanently broken and there’s no point trying to change my habits.”',
+          resp: '“I didn’t choose my childhood, and it wasn’t my fault—but healing my patterns and choosing who I become now is my responsibility.”'
+        },
+        betrayal: {
+          fault: '“They ruined my ability to trust anyone. Everyone is selfish, so I’ll stay guarded and cynical forever.”',
+          resp: '“Their betrayal was their fault—but grieving honestly, setting firmer boundaries, and rebuilding my life is my responsibility.”'
+        }
+      };
+
+      const scenarioTabs = document.querySelectorAll('.scenario-tab');
+      const faultText = document.getElementById('fault-text');
+      const respText = document.getElementById('resp-text');
+
+      scenarioTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const data = scenarios[tab.dataset.scenario];
+          if (!data) return;
+          scenarioTabs.forEach((t) => {
+            const active = t === tab;
+            t.style.backgroundColor = active ? '#111111' : 'var(--bg-card)';
+            t.style.color = active ? '#FFE600' : 'var(--ink)';
+          });
+          faultText.textContent = data.fault;
+          respText.textContent = data.resp;
+        });
+      });
+
+      /* ---------- 6. DO SOMETHING PRINCIPLE SIMULATOR ---------- */
+      const simBtn = document.getElementById('simulate-action-btn');
+      const simStatus = document.getElementById('sim-status');
+      const dsSteps = [
+        { el: document.getElementById('ds-step-0'), label: 'STEP 1: TINY ACTION TAKEN!' },
+        { el: document.getElementById('ds-step-1'), label: 'STEP 2: INSPIRATION SPARKED!' },
+        { el: document.getElementById('ds-step-2'), label: 'STEP 3: MOTIVATION LOCKED IN!' }
+      ];
+      let simRunning = false;
+
+      simBtn.addEventListener('click', () => {
+        if (simRunning) return;
+        simRunning = true;
+        let idx = 0;
+
+        function runStep() {
+          dsSteps.forEach(s => s.el.classList.remove('step-active'));
+          if (idx < dsSteps.length) {
+            dsSteps[idx].el.classList.add('step-active');
+            simStatus.textContent = dsSteps[idx].label;
+            idx++;
+            setTimeout(runStep, 850);
+          } else {
+            dsSteps[0].el.classList.add('step-active');
+            simStatus.textContent = 'MOMENTUM UNLOCKED ↺';
+            simRunning = false;
+          }
+        }
+        runStep();
+      });
+
+      /* ---------- 7. MY F*CK-IT MANIFESTO (LOCALSTORAGE + COPY) ---------- */
+      const mInputs = {
+        stop1: document.getElementById('m-stop-1'),
+        stop2: document.getElementById('m-stop-2'),
+        keep1: document.getElementById('m-keep-1'),
+        keep2: document.getElementById('m-keep-2')
+      };
+      const mPrevs = {
+        stop1: document.getElementById('prev-stop-1'),
+        stop2: document.getElementById('prev-stop-2'),
+        keep1: document.getElementById('prev-keep-1'),
+        keep2: document.getElementById('prev-keep-2')
+      };
+      const defaults = {
+        stop1: "Random people's opinions on social media",
+        stop2: 'Looking busy instead of doing real work',
+        keep1: 'Daily discomfort of building my craft',
+        keep2: 'Brutal honesty with the people I love'
+      };
+
+      function syncManifesto(save) {
+        const data = {};
+        Object.keys(mInputs).forEach((k) => {
+          const val = mInputs[k].value.trim();
+          data[k] = val;
+          mPrevs[k].textContent = val || defaults[k];
+        });
+        if (save) {
+          try { localStorage.setItem('subtle_art_manifesto', JSON.stringify(data)); } catch (e) {}
+        }
+      }
+
+      // Load saved manifesto
+      try {
+        const raw = localStorage.getItem('subtle_art_manifesto');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          Object.keys(mInputs).forEach((k) => {
+            if (parsed[k]) mInputs[k].value = parsed[k];
+          });
+        }
+      } catch (e) {}
+      syncManifesto(false);
+
+      Object.values(mInputs).forEach((inp) => {
+        inp.addEventListener('input', () => syncManifesto(true));
+      });
+
+      document.getElementById('copy-manifesto-btn').addEventListener('click', () => {
+        syncManifesto(true);
+        const text = [
+          'MY F*CK-IT MANIFESTO (The Subtle Art of Not Giving a F*ck)',
+          '',
+          'OFFICIALLY DONE WITH:',
+          `✕ ${mPrevs.stop1.textContent}`,
+          `✕ ${mPrevs.stop2.textContent}`,
+          '',
+          'PAINS & VALUES I CHOOSE TO SUSTAIN:',
+          `✓ ${mPrevs.keep1.textContent}`,
+          `✓ ${mPrevs.keep2.textContent}`
+        ].join('\n');
+
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('MANIFESTO STAMPED & COPIED!');
+        } catch (err) {
+          showToast('UNABLE TO COPY AUTOMATICALLY.');
+        }
+        document.body.removeChild(ta);
+      });
+    })();
+  </script>
+</body>
+</html>
